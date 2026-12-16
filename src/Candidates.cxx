@@ -24,7 +24,7 @@ namespace clime {
 
     bool Candidates::Buffer::Assign( const wchar_t* pTop, const wchar_t* pEnd ) {
         uint32_t cnt = pEnd - pTop;
-        if( CAPACITY < cnt )
+        if( CAPACITY <= cnt )
             return false;
         std::copy( pTop, pEnd, m_buffer );
         m_buffer[cnt] = 0;

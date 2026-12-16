@@ -260,8 +260,11 @@ namespace clime {
             return true;
         if( res == ResponseID::ERROR )
             return false;
-        char_t delim = rb.LookAhead();
-        rb.GetChar();
+        char_t delim = '\t';
+        if( rb.NoMore() == false ) {
+            delim = rb.LookAhead();
+            rb.GetChar();
+        }
         range_t rng;
         while( rb.NoMore() == false ) {
             rb.GetNext2( rng, delim );

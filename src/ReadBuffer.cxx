@@ -7,6 +7,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <errno.h>
 #include <unistd.h>
 #include <assert.h>
 #include <algorithm>
@@ -30,17 +31,18 @@ namespace clime {
         m_length = 0;
         uint32_t totalLen = 0;
         while( true ) {
+            if( totalLen == m_capacity )
+                this->ExpandBuffer();
             int readBytes = ::read( fd, m_pBuf + totalLen, m_capacity - totalLen );
             if( !readBytes )
                 break;
-            if( readBytes < 0 )
+            if( readBytes < 0 ) {
+                if( errno == EINTR )
+                    continue;
                 return false;
+            }
             totalLen += readBytes;
-            if( totalLen < m_capacity )
-                break;
-            else if( totalLen == m_capacity )
-                this->ExpandBuffer();
-            if( m_pBuf[totalLen-1] == '\n' )
+            if( 0 < totalLen && m_pBuf[totalLen-1] == '\n' )
                 break;
         }
         if( 1 < totalLen && m_pBuf[totalLen-2] == '\r' && m_pBuf[totalLen-1] == '\n' )
@@ -58,7 +60,7 @@ namespace clime {
     void ReadBuffer::GetWholeRest( range_t& rng ) const {
         rng.first  = m_pBuf + m_current;
         rng.second = m_pBuf + m_length;
-        if( rng.second[-1] == '\n' )
+        if( rng.first < rng.second && rng.second[-1] == '\n' )
             --rng.second;
     }
 

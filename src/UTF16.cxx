@@ -13,6 +13,7 @@ namespace clime {
 
     bool UTF16::FromUtf8( const range_t& rng,
                           bool (*pReceiver)(const wchar_t*, const wchar_t*) ) {
+        constexpr uint32_t BUF_CHARS = sizeof(s_unicodeBuf) / sizeof(s_unicodeBuf[0]);
         s_unicodeBuf[0] = 0;
         uint32_t cnt = 0;
         uint32_t len = rng.second - rng.first;
@@ -29,8 +30,10 @@ namespace clime {
 //          return false;
         cnt = WinAPI::MultiByteToWideChar( CP_UTF8, MB_ERR_INVALID_CHARS,
                                            pData, len,
-                                           s_unicodeBuf, sizeof(s_unicodeBuf) );
+                                           s_unicodeBuf, BUF_CHARS );
         if( !cnt )
+            return false;
+        if( cnt >= BUF_CHARS )
             return false;
         s_unicodeBuf[cnt] = 0;
         if( pReceiver )
@@ -45,8 +48,10 @@ namespace clime {
             return true;
         }
         int byteLen = WinAPI::WideCharToMultiByte( CP_UTF8, 0, //WC_ERR_INVALID_CHARS,
-                                                   pUnicode, len, pBuf, bufLen, NULL, NULL );
+                                                   pUnicode, len, pBuf, bufLen - 1, NULL, NULL );
         if( !byteLen )
+            return false;
+        if( bufLen <= static_cast<uint32_t>(byteLen) )
             return false;
         pBuf[byteLen] = 0;
         bufLen = byteLen;

@@ -7,6 +7,7 @@
 
 #include <cstdio>
 #include <cstring>
+#include <errno.h>
 #include <unistd.h>
 #include <assert.h>
 
@@ -40,10 +41,19 @@ namespace clime {
         if( !m_length )
             return true;
         m_pBuf[m_length++] = '\n';
-        uint32_t len = ::write( fd, m_pBuf, m_length );
-        bool result = ( m_length == len );
+        uint32_t written = 0;
+        while( written < m_length ) {
+            ssize_t n = ::write( fd, m_pBuf + written, m_length - written );
+            if( n < 0 ) {
+                if( errno == EINTR )
+                    continue;
+                m_length = 0;
+                return false;
+            }
+            written += static_cast<uint32_t>(n);
+        }
         m_length = 0;
-        return result;
+        return true;
     }
 
     void WriteBuffer::ExpandBuffer( uint32_t newLen ) {
