@@ -3,25 +3,24 @@
 // Types.hxx
 //
 //------------------------------------------------------------------------------
-#ifndef TYPES_HXX__
-#define TYPES_HXX__
+#ifndef SRC_TYPES_HXX__
+#define SRC_TYPES_HXX__
 
+#include <iosfwd>
 #include <string>
 #include <utility>
-#include <iosfwd>
 
 namespace clime {
 
-    #define S(str) ((const char_t*)(str))
+#define S(str) ((const char_t*)(str))
 
-    using char_t   = unsigned char;
-    using string_t = std::basic_string<char_t>;
-    using range_t  = std::pair<const char_t*, const char_t*>;
+using char_t   = unsigned char;
+using string_t = std::basic_string<char_t>;
+using range_t  = std::pair<const char_t*, const char_t*>;
 
+std::ostream& operator<<(std::ostream& os, const range_t& rng);
 
-    std::ostream& operator<<( std::ostream& os, const range_t& rng );
+}  // namespace clime
 
-}
-
-#endif // TYPES_HXX__
+#endif  // SRC_TYPES_HXX__
 

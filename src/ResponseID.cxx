@@ -10,17 +10,17 @@
 
 namespace clime {
 
-    const ReadBuffer& operator>>( const ReadBuffer& rb, ResponseID& res ) {
-        char c;
-        rb >> c;
-        res = (ResponseID)c;
-        return rb;
-    }
+const ReadBuffer& operator>>(const ReadBuffer& rb, ResponseID& res) {
+    char c;
+    rb >> c;
+    res = (ResponseID)c;
+    return rb;
+}
 
-    WriteBuffer& operator<<( WriteBuffer& wb, ResponseID  res ) {
-        wb << (char)res;
-        return wb;
-    }
+WriteBuffer& operator<<(WriteBuffer& wb, ResponseID res) {
+    wb << static_cast<char>(res);
+    return wb;
+}
 
-} // namespace clime
+}  // namespace clime
 

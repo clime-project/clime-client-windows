@@ -3,8 +3,8 @@
 // Resource.hxx
 //
 //------------------------------------------------------------------------------
-#ifndef RESOURCE_HXX__
-#define RESOURCE_HXX__
+#ifndef SRC_RESOURCE_HXX__
+#define SRC_RESOURCE_HXX__
 
     #define IDM_QUIT    100
     #define IDM_HELP    101
@@ -19,4 +19,4 @@
     #define IDS_MSG_VERSION_TITLE       109
     #define IDS_MSG_VERSION_FORMAT      110
 
-#endif  // RESOURCE_HXX__
+#endif  // SRC_RESOURCE_HXX__
